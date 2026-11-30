@@ -91,6 +91,26 @@ table.q tr.c{cursor:pointer}table.q tr.c:hover td{background:var(--line)}
 <h2>2. Quantities counted on the plan</h2>
 <div class="seg" id="qsc" style="width:max-content;margin:8px 0"><button data-k="1">Scenario 1</button></div>
 <table class="q" id="qtab"></table>
+<h3 style="margin:22px 0 6px">Additional points not drawn as symbols on the plan: please price them too</h3>
+<p class="note" style="margin:0 0 8px">These come from the 3D model of the building and complete the counted quantities above. Positions are proposals, to be confirmed on site.</p>
+<table class="q"><tr><th>Area</th><th>Item</th><th>Qty</th><th>Note</th></tr>
+<tr class="g"><td colspan="4">First floor: rent kitchen, WC, bedroom</td></tr>
+<tr><td>Rent kitchen</td><td>Floor drains (grey, tiled floor sloping to each drain)</td><td class="n">3</td><td>Plus the 2 hot and cold water points already counted. Down-pipe route of the third drain to be confirmed on site.</td></tr>
+<tr><td>Upper WC</td><td>Basin (hot and cold), toilet cistern (cold), outlet to the existing stack</td><td class="n">1 set</td><td>Existing stack.</td></tr>
+<tr><td>Upper WC</td><td>Extraction fan with light, moisture proof light</td><td class="n">1 + 1</td><td>Duct to outside.</td></tr>
+<tr><td>Whole floor</td><td>Smoke detectors (rent kitchen 2, bedroom 1, stair hall 1)</td><td class="n">4</td><td>Connected to the fire alarm panel.</td></tr>
+<tr><td>Stair top</td><td>Fire extinguisher 6 kg ABC powder</td><td class="n">1</td><td></td></tr>
+<tr><td>Bedroom</td><td>Outdoor unit for the bedroom air conditioning, refrigerant and condensate pipes</td><td class="n">1</td><td>Outside the rear wall. Please state split or cassette type.</td></tr>
+<tr class="g"><td colspan="4">Ground floor, staff apartment (rear zone): proposal, please price as a separate lot</td></tr>
+<tr><td>Staff WC and shower</td><td>Water points (shower mixer, WC cistern, basin), shower floor drain, WC outlet, water heater 2 kW (230 V), extraction fan, light</td><td class="n">1 set</td><td>Grouped on one stack with the kitchenette.</td></tr>
+<tr><td>Kitchenette</td><td>Sink (hot and cold) and waste, washing machine inlet (cold) and waste, dedicated 230 V circuits for washing machine, fridge and cooker, cooker gas or electric to decide, small hood or recirculating</td><td class="n">1 set</td><td>3 worktop sockets above the counter.</td></tr>
+<tr><td>Standing table and lobby</td><td>Sockets (standing table against the WC wall, sofa, coats area), time clock socket</td><td class="n">4</td><td></td></tr>
+<tr><td>Staff zone and lobby</td><td>Ceiling light panels 4, stair light 1, ceiling air conditioning cassettes 2, Wi-Fi access point 1</td><td class="n">8</td><td></td></tr>
+<tr><td>Staff zone and lobby</td><td>Smoke detectors 2, emergency exit light 1, fire extinguisher (stair foot) 1</td><td class="n">4</td><td></td></tr>
+<tr class="g"><td colspan="4">Other points to include in the price</td></tr>
+<tr><td>Kitchen, washing zone</td><td>Drain connection for the glass and cup washer</td><td class="n">1</td><td>Its water inlet is already counted.</td></tr>
+<tr><td>Facade</td><td>Facade works and signage: price separately as an option, for a simple and a premium design</td><td class="n">option</td><td>Only the sign power outlets and facade lighting are counted above.</td></tr>
+</table>
 <p class="note">Quantities are read from the symbols drawn on the plan (one symbol = one point). Click a row to see it on the plan. Positions are proposals and must be confirmed on site and with the equipment suppliers.</p>
 <h2>3. Equipment utilities schedule</h2><table class="q" id="etab"></table>
 <h2>4. Mounting heights (above finished floor)</h2>
@@ -149,7 +169,7 @@ $$('#ly input').forEach(c=>c.onchange=show);
 $$('.eq,.ic').forEach(g=>g.addEventListener('click',ev=>{ev.stopPropagation();sel=g.dataset.id;show()}));
 $('#plan').addEventListener('click',()=>{sel=null;show()});
 
-const LAY=[['e2','230 V equipment connections (dedicated circuits)'],['e4','400 V three-phase connections'],['wk','Work sockets (tables and counters)'],['li','Lighting and signs'],['ac','Air conditioning'],['ax','Air extraction'],['wa','Water points'],['dr','Drainage'],['it','IT, Wi-Fi, cameras'],['st','Staff zone (proposal)']];
+const LAY=[['e2','230 V equipment connections (dedicated circuits)'],['e4','400 V three-phase connections'],['wk','Work sockets (tables and counters)'],['li','Lighting and signs'],['ac','Air conditioning'],['ax','Air extraction'],['wa','Water points'],['dr','Drainage'],['fi','Fire alarm and life safety'],['it','IT, Wi-Fi, cameras'],['st','Staff zone (proposal)']];
 function cnt(l,k){const g=document.getElementById('L-'+l+'-'+k),o={};if(g)g.querySelectorAll('.ic').forEach(e=>{const i=e.dataset.id;o[i]=(o[i]||0)+1});return o}
 function nm(i){const e=D.EQ[i];return e?e.name:i}
 function qty(){
