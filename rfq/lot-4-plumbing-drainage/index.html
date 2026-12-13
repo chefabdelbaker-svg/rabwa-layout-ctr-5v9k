@@ -142,7 +142,7 @@ function qty(){
  const KEEP=[6, 7];$('#qcards').innerHTML=C.filter((c,i)=>KEEP.includes(i)).map(c=>'<div><b>'+c[0]+'</b><span>'+c[1]+'</span></div>').join('');
  $('#qnote').textContent='Figures below follow '+D.SC[K].name+' ('+D.SC[K].sub+'). ';
  const eqs=[...new Set(D.SC[K].items.concat(D.SC[3].items))].filter(i=>document.querySelector('.eq[data-id="'+i+'"]'));
- $('#etab').innerHTML='<tr><th>#</th><th>Equipment</th><th>Size</th><th>Power</th><th>Supply</th><th>Socket</th><th>Water</th><th>Drain</th></tr>'+eqs.map(i=>{const e=D.EQ[i];return '<tr class="c" data-id="'+i+'"><td>'+e.n+'</td><td>'+esc(e.name.split(' BONGARD')[0].split(' INFRICO')[0])+'</td><td>'+esc(e.size)+'</td><td>'+esc(e.power)+'</td><td>'+esc(e.supply)+'</td><td>'+esc(e.socket)+'</td><td>'+esc(e.water)+'</td><td>'+esc(e.drain)+'</td></tr>'}).join('');
+ $('#etab').innerHTML='<tr><th>#</th><th>Equipment</th><th>Size</th><th>Power</th><th>Supply</th><th>Socket</th><th>Water</th><th>Drain</th></tr>'+eqs.filter(i=>{const e=D.EQ[i];return !/^(none|-|—)?$/i.test((e.water||'').split(',')[0].trim())||!/^(none|-|—)?$/i.test((e.drain||'').trim())}).map(i=>{const e=D.EQ[i];return '<tr class="c" data-id="'+i+'"><td>'+e.n+'</td><td>'+esc(e.name.split(' BONGARD')[0].split(' INFRICO')[0])+'</td><td>'+esc(e.size)+'</td><td>'+esc(e.power)+'</td><td>'+esc(e.supply)+'</td><td>'+esc(e.socket)+'</td><td>'+esc(e.water)+'</td><td>'+esc(e.drain)+'</td></tr>'}).join('');
  $$('#etab tr.c').forEach(r=>r.onclick=()=>{sel=r.dataset.id;T='g';show();$('#wrap').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 $$('#qsc button').forEach(b=>b.onclick=()=>{K=+b.dataset.k;show()});
