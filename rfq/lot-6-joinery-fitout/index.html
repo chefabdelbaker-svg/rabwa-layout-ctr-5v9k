@@ -63,7 +63,7 @@ table.q tr.c{cursor:pointer}table.q tr.c:hover td{background:var(--line)}
 <label><input type="checkbox" data-l="it"><i style="background:#5E35B1"></i>IT, Wi-Fi, cameras</label>
 <label><input type="checkbox" data-l="st" checked>Staff zone (proposal)</label>
 <label><input type="checkbox" data-l="dm" checked><i style="background:#B3261E"></i>Measures (cm), clickable</label>
-<button id="all">Select all</button><button id="none">Deselect all</button><button id="elec">Electrical only</button></div></header>
+<button id="mylot" class="on" style="font-weight:700">My lot only</button><button id="whole">Whole plan, all trades</button><span style="font-size:12px;opacity:.75;margin-left:8px">The quantities and the BOQ below always concern your lot only.</span></div></header>
 <section id="cl" style="display:none;padding:14px 18px"><h2 style="margin:0 0 6px">Starting layout received from the client</h2><p style="margin:0 0 12px;color:var(--mut,#888);font-size:13px">Original drawing as sent by the client, ground floor and first floor, unmodified. Dimensions are in metres. Tap the drawing to open it full size.</p><a href="../../client-layout.png" target="_blank"><img src="../../client-layout.png" alt="Client starting layout, ground floor and first floor" style="width:100%;max-width:1000px;background:#fff;border-radius:10px;border:1px solid var(--line)"></a></section>
 <section id="dm" style="display:none;padding:14px 18px"><h2 style="margin:0 0 6px">Dimensions and surfaces</h2><p style="margin:0 0 12px;color:var(--mut,#888);font-size:13px">Areas are gross (wall to wall) and computed from the lengths on our plan with a width of 3.86 m. They are for information and must be confirmed on site before ordering.</p>
 <table class="q"><thead><tr><th>Zone</th><th>Length (m)</th><th>Width (m)</th><th>Area (m&sup2;)</th><th>Comment</th></tr></thead><tbody>
@@ -118,7 +118,7 @@ function lst(){
  $$('#ls button').forEach(b=>b.onclick=()=>{sel=b.dataset.id;show()});
 }
 $$('#tb button').forEach(b=>b.onclick=()=>{T=b.dataset.t;show()});
-$('#all').onclick=()=>{$$('#ly input').forEach(c=>c.checked=true);show()};$('#none').onclick=()=>{$$('#ly input').forEach(c=>c.checked=false);show()};$('#elec').onclick=()=>{$$('#ly input').forEach(c=>c.checked=['e2','e4','wk','li','ac','ax','it'].includes(c.dataset.l));show()};
+const MY=["st", "eq", "dm"];$('#mylot').onclick=()=>{$$('#ly input').forEach(c=>c.checked=MY.includes(c.dataset.l));$('#mylot').style.fontWeight=700;$('#whole').style.fontWeight=400;show()};$('#whole').onclick=()=>{$$('#ly input').forEach(c=>c.checked=true);$('#whole').style.fontWeight=700;$('#mylot').style.fontWeight=400;show()};
 $$('#sc button').forEach(b=>b.onclick=()=>{K=+b.dataset.k;show()});
 $$('#ly input').forEach(c=>c.onchange=show);
 $$('.eq,.ic').forEach(g=>g.addEventListener('click',ev=>{ev.stopPropagation();sel=g.dataset.id;show()}));
